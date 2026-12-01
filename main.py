@@ -45,11 +45,11 @@ if samplesheet_original:
         )
 
         csv = edited_info.to_csv(index=False).encode("utf-8")
-
-        st.download_button(
-          label="Download Sample Sheet",
-          data=csv,
-          file_name="samplesheet.csv",
-          mime="text/csv"
-        )
+        with st.sidebar:
+            st.download_button(
+              label="Download Sample Sheet",
+              data=csv,
+              file_name="samplesheet.csv",
+              mime="text/csv"
+            )
 
