@@ -46,6 +46,7 @@ if samplesheet_original:
 
         csv = edited_info.to_csv(index=False).encode("utf-8")
         with st.sidebar:
+            st.write("Finish the samplename definitions on the right and download the result using this button:")
             st.download_button(
               label="Download Sample Sheet",
               data=csv,
