@@ -23,7 +23,7 @@ if samplesheet_original:
         info["barcode"] = ["barcode" + str(i).zfill(2) for i in SAMPLE_RANGE]
         disabled_cols = ["barcode"]
         disabled_cols.extend(REQUIRED_COLS)
-        display_order = ["sample_alias"]
+        display_order = ["alias"]
         display_order.extend(disabled_cols)
         st.data_editor(
             info[display_order],
@@ -32,5 +32,14 @@ if samplesheet_original:
             },
             disabled = disabled_cols,
             hide_index = True
+        )
+
+        csv = edited_info.to_csv(index=False).encode("utf-8")
+
+        st.download_button(
+          label="Download Sample Sheet (don't use the button in the upper right)",
+          data=csv,
+          file_name="samplesheet.csv",
+          mime="text/csv"
         )
 
