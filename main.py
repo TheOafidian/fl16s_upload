@@ -4,7 +4,17 @@ import pandas as pd
 REQUIRED_COLS = ["flow_cell_id","sample_id","experiment_id","kit"]
 SAMPLE_RANGE = range(1,25)
 
-st.markdown("# FL16S Basecalling and profiling pipeline")
+st.markdown("# FL16S Samplesheet prep")
+st.markdown(
+                """
+                <style>
+                [data-testid="stElementToolbar"] {
+                    display: none;
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
+            )
 samplesheet_original = st.file_uploader("Upload the samplesheet csv from the minion machine")
 
 if samplesheet_original:
@@ -37,7 +47,7 @@ if samplesheet_original:
         csv = edited_info.to_csv(index=False).encode("utf-8")
 
         st.download_button(
-          label="Download Sample Sheet (don't use the button in the upper right)",
+          label="Download Sample Sheet",
           data=csv,
           file_name="samplesheet.csv",
           mime="text/csv"
