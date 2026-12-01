@@ -19,7 +19,7 @@ if samplesheet_original:
         info = info[REQUIRED_COLS]
         info["kit"] = "SQK-16S114-24"
         info = pd.concat([info for i in SAMPLE_RANGE])
-        info["sample_alias"] = ""
+        info["alias"] = ""
         info["barcode"] = ["barcode" + str(i).zfill(2) for i in SAMPLE_RANGE]
         disabled_cols = ["barcode"]
         disabled_cols.extend(REQUIRED_COLS)
@@ -28,7 +28,7 @@ if samplesheet_original:
         st.data_editor(
             info[display_order],
             column_config={
-            "sample_alias": "What is the sample name with this barcode?"
+            "alias": "What is the sample name with this barcode?"
             },
             disabled = disabled_cols,
             hide_index = True
