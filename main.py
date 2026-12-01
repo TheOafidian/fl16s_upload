@@ -9,6 +9,7 @@ samplesheet_original = st.file_uploader("Upload the samplesheet csv from the min
 
 if samplesheet_original:
 
+    st.info("You can copy-paste multiple cells (excell style); but might need to give permision for the application to access your clipboard.",icon="💡")
     info = pd.read_csv(samplesheet_original)
     missing_cols = [c for c in REQUIRED_COLS if not c in info.columns]
 
