@@ -1,0 +1,35 @@
+import streamlit as st
+import pandas as pd
+
+REQUIRED_COLS = ["flow_cell_id","sample_id","experiment_id","kit"]
+SAMPLE_RANGE = range(1,25)
+
+st.markdown("# FL16S Basecalling and profiling pipeline")
+samplesheet_original = st.file_uploader("Upload the samplesheet csv from the minion machine")
+
+if samplesheet_original:
+
+    info = pd.read_csv(samplesheet_original)
+    missing_cols = [c for c in REQUIRED_COLS if not c in info.columns]
+
+    if len(missing_cols) > 0:
+        st.error(f"Samplesheet is missing {missing_cols} column(s).", icon="🚨")
+    else:
+        info = info[REQUIRED_COLS]
+        info["kit"] = "SQK-16S114-24"
+        info = pd.concat([info for i in SAMPLE_RANGE])
+        info["sample_alias"] = ""
+        info["barcode"] = ["barcode" + str(i).zfill(2) for i in SAMPLE_RANGE]
+        disabled_cols = ["barcode"]
+        disabled_cols.extend(REQUIRED_COLS)
+        display_order = ["sample_alias"]
+        display_order.extend(disabled_cols)
+        st.data_editor(
+            info[display_order],
+            column_config={
+            "sample_alias": "What is the sample name with this barcode?"
+            },
+            disabled = disabled_cols,
+            hide_index = True
+        )
+
