@@ -25,7 +25,7 @@ if samplesheet_original:
         disabled_cols.extend(REQUIRED_COLS)
         display_order = ["alias"]
         display_order.extend(disabled_cols)
-        st.data_editor(
+        edited_info = st.data_editor(
             info[display_order],
             column_config={
             "alias": "What is the sample name with this barcode?"
